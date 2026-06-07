@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.0, viewport-fit=cover">
   <title>Vapt Fila · Sistema de Fila Inteligente</title>
   <style>
     * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI','Inter',system-ui,sans-serif; }
@@ -16,49 +16,50 @@
     .online-dot { width:10px; height:10px; background:#10b981; border-radius:50%; box-shadow:0 0 0 3px #10b98155; }
 
     .nav-pills { display:flex; justify-content:center; gap:16px; padding:1.5rem 1.5rem 0.5rem; flex-wrap:wrap; }
-    .pill-btn { flex:1; min-width:120px; max-width:200px; border:none; border-radius:40px; padding:1.2rem 1rem; display:flex; flex-direction:column; align-items:center; gap:6px; font-weight:700; font-size:0.9rem; color:#0f1724; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 10px rgba(0,0,0,0.2); position:relative; }
+    .pill-btn { flex:1; min-width:100px; max-width:180px; border:none; border-radius:40px; padding:1.2rem 0.8rem; display:flex; flex-direction:column; align-items:center; gap:6px; font-weight:700; font-size:0.9rem; color:#0f1724; cursor:pointer; transition:all 0.2s; box-shadow:0 4px 10px rgba(0,0,0,0.2); position:relative; }
     .pill-btn:active { transform:scale(0.96); }
-    .pill-btn svg { width:32px; height:32px; fill:currentColor; }
-    .pill-label { font-size:0.8rem; font-weight:600; }
+    .pill-btn svg { width:28px; height:28px; fill:currentColor; }
+    .pill-label { font-size:0.75rem; font-weight:600; }
     .pill-badge { background:#ffffffdd; color:#0f1724; border-radius:20px; padding:2px 8px; font-size:0.7rem; font-weight:700; position:absolute; top:-6px; right:-6px; }
     .pill-green { background:#a7f3d0; color:#065f46; }
     .pill-orange { background:#fed7aa; color:#9a3412; }
     .pill-blue { background:#bfdbfe; color:#1e3a8a; }
     .pill-purple { background:#ddd6fe; color:#5b21b6; }
 
-    .content-pane { display:none; padding:1.5rem; animation:fadeSlide 0.25s ease; }
+    .content-pane { display:none; padding:1rem; animation:fadeSlide 0.25s ease; }
     .content-pane.active { display:block; }
     @keyframes fadeSlide { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
 
-    .card { background:#0f1724; border-radius:1.8rem; padding:1.5rem; box-shadow:0 8px 20px rgba(0,0,0,0.25); border:1px solid #334155; margin-bottom:1.5rem; }
-    .section-title { font-size:1.3rem; font-weight:700; margin-bottom:1.2rem; display:flex; align-items:center; gap:10px; border-left:5px solid #facc15; padding-left:12px; }
-    .form-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
-    .form-group { flex:1; min-width:140px; }
-    label { font-size:0.75rem; font-weight:600; color:#94a3b8; display:block; margin-bottom:4px; }
-    input, select, .stepper { width:100%; padding:12px 14px; border:1.5px solid #334155; border-radius:20px; font-size:0.9rem; background:#1e293b; color:#f1f5f9; transition:0.2s; }
+    .card { background:#0f1724; border-radius:1.5rem; padding:1.2rem; box-shadow:0 8px 20px rgba(0,0,0,0.25); border:1px solid #334155; margin-bottom:1rem; }
+    .section-title { font-size:1.2rem; font-weight:700; margin-bottom:1rem; display:flex; align-items:center; gap:8px; border-left:4px solid #facc15; padding-left:10px; }
+    .form-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+    .form-group { flex:1; min-width:130px; }
+    label { font-size:0.7rem; font-weight:600; color:#94a3b8; display:block; margin-bottom:4px; }
+    input, select { width:100%; padding:10px 12px; border:1.5px solid #334155; border-radius:16px; font-size:0.85rem; background:#1e293b; color:#f1f5f9; transition:0.2s; }
     input:focus { outline:none; border-color:#facc15; box-shadow:0 0 0 2px #facc1540; }
-    .stepper { display:flex; align-items:center; justify-content:space-between; padding:4px 12px; }
-    .stepper button { background:#334155; border:none; width:36px; height:36px; border-radius:40px; font-size:1.5rem; font-weight:bold; color:white; cursor:pointer; }
-    .btn-primary { background:#facc15; border:none; padding:14px 20px; border-radius:40px; font-weight:800; font-size:1rem; cursor:pointer; width:100%; transition:0.2s; color:#0f1724; }
+    .stepper { display:flex; align-items:center; justify-content:space-between; padding:4px 10px; background:#1e293b; border-radius:16px; }
+    .stepper button { background:#334155; border:none; width:32px; height:32px; border-radius:20px; font-size:1.3rem; font-weight:bold; color:white; cursor:pointer; }
+    .btn-primary { background:#facc15; border:none; padding:12px 16px; border-radius:30px; font-weight:800; font-size:0.9rem; cursor:pointer; width:100%; transition:0.2s; color:#0f1724; }
     .btn-primary:active { background:#eab308; transform:scale(0.98); }
 
-    .queue-list { list-style:none; max-height:380px; overflow-y:auto; }
-    .queue-item { background:#1e293b; border-radius:1.2rem; padding:12px 16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; border-left:6px solid #facc15; }
-    .client-info .name { font-weight:800; }
-    .client-info .meta { font-size:0.7rem; color:#94a3b8; }
-    .btn-call-sm { background:#3b82f6; color:white; border:none; padding:6px 14px; border-radius:30px; font-weight:600; cursor:pointer; }
-    .btn-remove-sm { background:#ef4444; color:white; border:none; padding:6px 14px; border-radius:30px; cursor:pointer; }
+    .queue-list { list-style:none; max-height:300px; overflow-y:auto; }
+    .queue-item { background:#1e293b; border-radius:1rem; padding:10px 14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; border-left:5px solid #facc15; }
+    .client-info .name { font-weight:800; font-size:0.9rem; }
+    .client-info .meta { font-size:0.65rem; color:#94a3b8; }
+    .btn-call-sm { background:#3b82f6; color:white; border:none; padding:5px 12px; border-radius:20px; font-weight:600; font-size:0.7rem; cursor:pointer; }
+    .btn-remove-sm { background:#ef4444; color:white; border:none; padding:5px 12px; border-radius:20px; font-size:0.7rem; cursor:pointer; }
 
-    .toggle-maps { display:flex; gap:10px; margin-bottom:20px; justify-content:flex-end; flex-wrap:wrap; }
-    .toggle-maps button { background:#334155; border:none; padding:8px 20px; border-radius:40px; font-weight:600; color:white; cursor:pointer; }
+    .toggle-maps { display:flex; gap:10px; margin-bottom:15px; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+    .toggle-maps button { background:#334155; border:none; padding:8px 16px; border-radius:25px; font-weight:600; font-size:0.8rem; color:white; cursor:pointer; }
     .toggle-maps .active-map-mode { background:#facc15; color:#0f1724; }
 
     /* Mapa do Salão */
-    #mapEditor { position:relative; background:#2d3e3a; border-radius:28px; border:2px dashed #facc15; min-height:400px; overflow:auto; margin-top:10px; }
-    .map-toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
-    .map-toolbar button { background:#334155; border:none; color:white; padding:8px 14px; border-radius:30px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:4px; }
+    .map-toolbar { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+    .map-toolbar button { background:#334155; border:none; color:white; padding:6px 10px; border-radius:20px; font-weight:600; font-size:0.7rem; cursor:pointer; display:flex; align-items:center; gap:4px; }
     .map-toolbar button.active { background:#facc15; color:#0f1724; }
-    .map-canvas { position:relative; width:100%; height:100%; min-height:400px; background:#2d3e3a; }
+
+    #mapEditor { position:relative; background:#2d3e3a; border-radius:20px; border:2px dashed #facc15; min-height:450px; overflow:auto; margin-top:10px; }
+    .map-canvas { position:relative; width:1200px; height:800px; background:#2d3e3a; }
     .map-item { position:absolute; cursor:move; user-select:none; display:flex; align-items:center; justify-content:center; font-weight:bold; transition: box-shadow 0.2s; }
     .map-item.selected { outline:3px solid #facc15; z-index:10; }
     .map-item .remove-btn { position:absolute; top:-10px; right:-10px; background:#ef4444; color:white; border:none; border-radius:50%; width:22px; height:22px; font-size:14px; cursor:pointer; display:none; align-items:center; justify-content:center; }
@@ -67,9 +68,16 @@
     .map-item.mesa-ocupada { background:#7f1d1d; border:2px solid #ef4444; color:white; }
     .map-item.parede { background:#475569; border:2px solid #64748b; color:#cbd5e1; cursor:pointer; }
 
-    .toast { position:fixed; bottom:20px; left:20px; right:20px; background:#facc15; color:#0f1724; padding:14px 20px; border-radius:60px; text-align:center; z-index:1000; font-weight:700; box-shadow:0 10px 20px rgba(0,0,0,0.4); display:none; }
-    footer { text-align:center; padding:1.2rem; font-size:0.75rem; color:#94a3b8; border-top:1px solid #334155; }
-    @media (max-width:650px) { .nav-pills { gap:10px; } .pill-btn { min-width:90px; padding:1rem 0.8rem; } .pill-btn svg { width:24px; height:24px; } }
+    .toast { position:fixed; bottom:20px; left:20px; right:20px; background:#facc15; color:#0f1724; padding:12px 20px; border-radius:40px; text-align:center; z-index:1000; font-weight:700; box-shadow:0 10px 20px rgba(0,0,0,0.4); display:none; }
+    footer { text-align:center; padding:1rem; font-size:0.7rem; color:#94a3b8; border-top:1px solid #334155; }
+
+    @media (max-width:600px) {
+      .pill-btn { min-width:70px; padding:1rem 0.5rem; }
+      .pill-btn svg { width:22px; height:22px; }
+      .pill-label { font-size:0.65rem; }
+      .map-toolbar { justify-content:center; }
+      .map-toolbar button { padding:5px 8px; font-size:0.65rem; }
+    }
   </style>
 </head>
 <body>
@@ -91,7 +99,6 @@
     <button class="pill-btn pill-purple" onclick="showSection('callpanel')"><svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span class="pill-label">Painel</span></button>
   </div>
 
-  <!-- Seções -->
   <div id="addSection" class="content-pane">
     <div class="card">
       <div class="section-title">📝 Entrada Rápida</div>
@@ -115,16 +122,18 @@
     <div class="card">
       <div class="section-title">🪑 Gerenciar Mesas</div>
       <div class="toggle-maps">
-        <button id="btnGridMode" class="active-map-mode" onclick="setTableMode('grid')">📊 Grade Numérica</button>
-        <button id="btnMapMode" onclick="setTableMode('mapa')">🗺️ Mapa do Salão</button>
-        <span id="mapEditTools" style="display:none; margin-left:auto; gap:8px; align-items:center;">
-          <button onclick="addMesa(2)">➕ Mesa 2👥</button>
-          <button onclick="addMesa(4)">➕ Mesa 4👥</button>
-          <button onclick="addMesa(6)">➕ Mesa 6👥</button>
-          <button onclick="addMesa(8)">➕ Mesa 8👥</button>
+        <div style="display:flex; gap:8px;">
+          <button id="btnGridMode" class="active-map-mode" onclick="setTableMode('grid')">📊 Grade Numérica</button>
+          <button id="btnMapMode" onclick="setTableMode('mapa')">🗺️ Mapa do Salão</button>
+        </div>
+        <div id="mapEditTools" style="display:none; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button onclick="addMesa(2)">➕ 2👥</button>
+          <button onclick="addMesa(4)">➕ 4👥</button>
+          <button onclick="addMesa(6)">➕ 6👥</button>
+          <button onclick="addMesa(8)">➕ 8👥</button>
           <button onclick="addParede()">🧱 Parede</button>
-          <button onclick="clearSelection()">✕ Limpar seleção</button>
-        </span>
+          <button onclick="clearSelection()">✕ Limpar</button>
+        </div>
       </div>
       <div id="gridContainer"></div>
       <div id="mapContainer" style="display:none;"></div>
@@ -147,7 +156,7 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
-  import { getFirestore, doc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+  import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyAts9fsoZ_GrF3MRHDRlAw61Xti2uBkdnM",
@@ -159,16 +168,15 @@
   };
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-  // Coleção separada para o Vapt Fila
   const docRef = doc(db, 'vaptfila', 'dados');
 
   let waitingQueue = [];
-  let mesas = [];            // array de objetos mesa (cada mesa pode ter x,y,width,height,tipo)
+  let mesas = [];
   let currentTableMode = 'grid';
   let isSaving = false;
-  let selectedMapItem = null; // elemento do mapa selecionado
+  let selectedMapItem = null;
 
-  // Inicializa mesas padrão (12 mesas numéricas) – usadas no modo Grade Numérica
+  // Inicializa mesas padrão (12 mesas numéricas)
   function initMesasPadrao() {
     const caps = [2,4,4,6,4,8,4,4,6,2,4,6];
     return caps.map((cap, i) => ({
@@ -177,8 +185,11 @@
       capacidade: cap,
       status: 'livre',
       ocupadoPor: null,
-      // coordenadas no mapa (serão preenchidas ao mudar para mapa)
-      x: 0, y: 0, width: 80, height: 80, tipo: 'mesa'
+      x: 50 + (i%4)*100,
+      y: 50 + Math.floor(i/4)*100,
+      width: 80,
+      height: 80,
+      tipo: 'mesa'
     }));
   }
 
@@ -197,17 +208,29 @@
     renderQueueUI();
     renderTablesUI();
     updateBadge();
+  }, (error) => {
+    console.error("Erro ao ler dados:", error);
+    // Fallback: usar arrays vazios
+    waitingQueue = [];
+    mesas = initMesasPadrao();
+    renderQueueUI();
+    renderTablesUI();
+    updateBadge();
   });
 
   async function salvarFirestore(skipLock = false) {
     if (!skipLock) isSaving = true;
     try {
-      await updateDoc(docRef, { fila: waitingQueue, mesas: mesas });
-    } catch(e) { console.error(e); showToast("Erro ao salvar.", true); }
+      await setDoc(docRef, { fila: waitingQueue, mesas: mesas }, { merge: true });
+      console.log("Dados salvos com sucesso!");
+    } catch(e) {
+      console.error("Erro ao salvar:", e);
+      showToast("Erro ao salvar. Verifique sua conexão.", true);
+    }
     if (!skipLock) setTimeout(() => { isSaving = false; }, 500);
   }
 
-  // Funções globais
+  // Funções de fila
   window.addClient = async function(name, phone, people, obs) {
     if (!name.trim()) { showToast("Informe o nome", true); return; }
     waitingQueue.push({
@@ -219,14 +242,16 @@
       timestamp: new Date().toISOString()
     });
     await salvarFirestore();
-    renderQueueUI(); updateBadge();
+    renderQueueUI();
+    updateBadge();
     showToast(`✅ ${name} entrou na fila`);
   };
 
   window.removeFromQueue = async function(clientId) {
     waitingQueue = waitingQueue.filter(c => c.id != clientId);
     await salvarFirestore();
-    renderQueueUI(); updateBadge();
+    renderQueueUI();
+    updateBadge();
   };
 
   window.callSpecificClient = async function(client, mesa) {
@@ -234,30 +259,33 @@
     mesa.status = 'ocupada';
     mesa.ocupadoPor = client.name;
     await salvarFirestore();
-    renderTablesUI(); renderQueueUI(); updateBadge();
+    renderTablesUI();
+    renderQueueUI();
+    updateBadge();
     document.getElementById('lastCalledName').innerHTML = `${client.name} (${client.people} pessoas)`;
     document.getElementById('lastCalledMesa').innerHTML = `📌 Mesa ${mesa.numero || 's/ nº'} · ${mesa.capacidade} lugares`;
     showToast(`🔔 ${client.name} → Mesa ${mesa.numero || ''}`);
+    simularSMS(client.phone, client.name, mesa.numero);
   };
 
   window.callByTable = function(mesaRef) {
-    const mesa = mesas.find(m => m === mesaRef);
-    if (!mesa || mesa.status === 'ocupada') { showToast("Mesa ocupada!"); return; }
-    const cap = mesa.capacidade;
+    if (mesaRef.status === 'ocupada') { showToast("Mesa ocupada!"); return; }
+    const cap = mesaRef.capacidade;
     let idx = waitingQueue.findIndex(c => c.people <= cap);
     if (idx === -1) {
       if (waitingQueue.length && confirm(`Nenhum grupo cabe nessa mesa. Chamar próximo?`)) {
-        window.callSpecificClient(waitingQueue[0], mesa);
+        window.callSpecificClient(waitingQueue[0], mesaRef);
       }
       return;
     }
-    window.callSpecificClient(waitingQueue[idx], mesa);
+    window.callSpecificClient(waitingQueue[idx], mesaRef);
   };
 
   window.liberarMesa = async function(mesaNumero) {
     const mesa = mesas.find(m => m.numero == mesaNumero);
     if (mesa && mesa.status === 'ocupada') {
-      mesa.status = 'livre'; mesa.ocupadoPor = null;
+      mesa.status = 'livre';
+      mesa.ocupadoPor = null;
       await salvarFirestore();
       renderTablesUI();
       showToast(`Mesa ${mesaNumero} liberada.`);
@@ -297,7 +325,6 @@
     window.callSpecificClient(c, livre);
   };
 
-  // Renderização das mesas (modo grade ou mapa)
   function renderTablesUI() {
     const gridDiv = document.getElementById('gridContainer');
     const mapDiv = document.getElementById('mapContainer');
@@ -306,10 +333,11 @@
       gridDiv.style.display = 'block';
       mapDiv.style.display = 'none';
       document.getElementById('mapEditTools').style.display = 'none';
-      gridDiv.innerHTML = `<div class="mesas-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(95px,1fr)); gap:14px;">${mesas.filter(m=>m.tipo!=='parede').map(m => `
-        <div class="mesa-card ${m.status==='livre'?'mesa-livre':'mesa-ocupada'}" onclick="window.onMesaClick(${m.numero})">
-          <div class="mesa-num">M${m.numero}</div><div class="mesa-cap">${m.capacidade} lugares</div>
-          <div style="font-size:0.7rem;">${m.status==='livre'?'🟢 Livre':'🔴 Ocupada'}</div>
+      gridDiv.innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(90px,1fr)); gap:12px;">${mesas.filter(m=>m.tipo!=='parede').map(m => `
+        <div class="mesa-card ${m.status==='livre'?'mesa-livre':'mesa-ocupada'}" style="padding:12px 6px; text-align:center; border-radius:16px;" onclick="window.onMesaClick(${m.numero})">
+          <div style="font-size:1.2rem; font-weight:800;">M${m.numero}</div>
+          <div style="font-size:0.65rem; background:#334155; border-radius:12px; padding:2px 8px; display:inline-block; margin-top:4px;">${m.capacidade} lugares</div>
+          <div style="font-size:0.65rem; margin-top:4px;">${m.status==='livre'?'🟢 Livre':'🔴 Ocupada'}</div>
           ${m.ocupadoPor?`<small>${m.ocupadoPor}</small>`:''}
           <button class="btn-call-sm" style="margin-top:6px; background:#475569;" onclick="event.stopPropagation();window.liberarMesa(${m.numero})">🔓 Liberar</button>
         </div>`).join('')}</div>`;
@@ -321,19 +349,16 @@
     }
   }
 
-  // Mapa do Salão (drag & drop)
   function renderMapa() {
     const container = document.getElementById('mapContainer');
-    container.innerHTML = `<div id="mapEditor" style="position:relative; background:#2d3e3a; border-radius:28px; min-height:450px; overflow:auto;">
+    container.innerHTML = `<div id="mapEditor" style="position:relative; background:#2d3e3a; border-radius:20px; min-height:450px; overflow:auto;">
       <div id="mapCanvas" style="position:relative; width:1200px; height:800px; background:#2d3e3a;"></div>
     </div>`;
     const canvas = document.getElementById('mapCanvas');
-    // Adiciona mesas e paredes ao canvas
     mesas.forEach(m => {
       const div = criarElementoMapa(m);
       canvas.appendChild(div);
     });
-    // Eventos de arrasto são configurados via delegação no próximo passo
     setupDragEvents(canvas);
   }
 
@@ -342,9 +367,9 @@
     div.className = 'map-item ' + (m.tipo === 'parede' ? 'parede' : (m.status==='livre'?'mesa-livre':'mesa-ocupada'));
     div.style.left = (m.x || 0) + 'px';
     div.style.top = (m.y || 0) + 'px';
-    div.style.width = (m.width || 80) + 'px';
-    div.style.height = (m.height || 80) + 'px';
-    div.style.borderRadius = m.tipo === 'parede' ? '4px' : '12px';
+    div.style.width = (m.width || (m.tipo==='parede'?120:80)) + 'px';
+    div.style.height = (m.height || (m.tipo==='parede'?10:80)) + 'px';
+    div.style.borderRadius = m.tipo === 'parede' ? '4px' : '14px';
     div.textContent = m.tipo === 'parede' ? '' : (m.numero ? 'M'+m.numero : m.capacidade+'👥');
     div.dataset.id = m.id || m.numero;
     div.innerHTML += '<span class="remove-btn" onclick="event.stopPropagation(); removerMapItem(\''+ (m.id || m.numero) +'\')">✕</span>';
@@ -376,8 +401,8 @@
       const canvasRect = canvas.getBoundingClientRect();
       let newX = clientX - canvasRect.left - offsetX;
       let newY = clientY - canvasRect.top - offsetY;
-      newX = Math.max(0, newX);
-      newY = Math.max(0, newY);
+      newX = Math.max(0, Math.min(newX, canvas.clientWidth - dragItem.offsetWidth));
+      newY = Math.max(0, Math.min(newY, canvas.clientHeight - dragItem.offsetHeight));
       dragItem.style.left = newX + 'px';
       dragItem.style.top = newY + 'px';
     };
@@ -425,13 +450,14 @@
     const newId = Date.now();
     mesas.push({
       id: newId,
-      numero: mesas.length + 1, // número sequencial
+      numero: mesas.length + 1,
       capacidade: cap,
       status: 'livre',
       ocupadoPor: null,
       x: 50 + Math.random()*200,
       y: 50 + Math.random()*200,
-      width: 80, height: 80,
+      width: 80,
+      height: 80,
       tipo: 'mesa'
     });
     salvarFirestore();
@@ -446,8 +472,10 @@
       capacidade: 0,
       status: 'livre',
       ocupadoPor: null,
-      x: 100, y: 100,
-      width: 120, height: 10,
+      x: 100,
+      y: 100,
+      width: 120,
+      height: 10,
       tipo: 'parede'
     });
     salvarFirestore();
